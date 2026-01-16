@@ -27,7 +27,7 @@ cat > random_10.sh << 'EOF'
 #!/usr/bin/env bash
 set -e
 
-printf "%s\n" {1..10} | sort -R
+printf "%s\n" {1..10} | sort --random-sort
 EOF
 
 chmod +x random_10.sh
@@ -62,4 +62,4 @@ bash test.sh
 
 - **Shell requirement:** Requires a shell that supports brace expansion. May not work on all shells.
 - **Output format:** Prints each number on a separate line. Cannot print all numbers on the same line without modifying the script.
-- **Randomness quality:** The randomization depends on the system's `sort -R` implementation. It uses hash-based sorting rather than a true shuffle algorithm, so it may not be cryptographically secure.
+- **Randomness quality:** The randomization depends on the system's `sort --random-sort` implementation. It uses hash-based sorting rather than a true shuffle algorithm, so it may not be cryptographically secure.
